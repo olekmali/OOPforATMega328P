@@ -1,8 +1,9 @@
-//* This is a "stub" file that can be replaced by the fully functional circular buffer-based averaging class template *
-#ifndef HW_BUFFER2022_H_
-#define HW_BUFFER2022_H_
+//* This is a "stub" file that needs to be expanded into fully functional circular buffer-based averaging class template *
+#ifndef HW_BUFFER2026_H_
+#define HW_BUFFER2026_H_
 
 #include <stddef.h>
+#include "array.h"
 
 template <typename Tdata, typename Tsum, typename Tsize, Tsize nLongAv, Tsize nShortAv>
 class CircularBuffer
@@ -18,7 +19,7 @@ public:
     Tdata       LongAverage()  const;       // TO DO average all CircularBuffer elements
     Tdata       ShortAverage() const;       // TO DO average the last nShortAv elements
 private:
-    Tdata       myArray[nLongAv];
+    Array<Tdata, nLongAv> myArray;
     Tsize       myBack;
     Tsize       mySize;
     // additional variables might be needed for the sake of averaging operation efficiency
